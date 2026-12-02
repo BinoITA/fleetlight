@@ -1,0 +1,27 @@
+# Fleetlight dashboard in Docker.
+#
+#   cp dashboard.env.example dashboard.env   # fill in the four secrets (see the file)
+#   chmod 600 dashboard.env
+#   docker compose up -d --build
+#
+# Agent tokens, on this host:
+#   node scripts/print-agent-token.mjs <machine-id> --env-file dashboard.env
+# then on each machine: ./install.sh agent --dashboard http://<this host>:3030 --id <machine-id> --token <token>
+#
+# The agents are not containerised; install them natively with ./install.sh agent.
+services:
+  dashboard:
+    build: .
+    image: fleetlight-dashboard
+    # Secrets come from this file at run time; the image holds none.
+    env_file: dashboard.env
+    ports:
+      # This machine only. For agents and browsers on other machines, publish
+      # on all interfaces ("3030:3030") and reach it over a VPN or a TLS proxy.
+      - "127.0.0.1:3030:3030"
+    volumes:
+      - fleetlight-data:/data
+    restart: unless-stopped
+
+volumes:
+  fleetlight-data:

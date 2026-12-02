@@ -1,0 +1,2 @@
+41207 Mon Jan 12 09:12:44 2026     PM2 v7.0.1: God Daemon (/Users/alice/.pm2) 
+88310 Mon Jan 12 03:40:11 2026     /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow console

@@ -1,0 +1,45 @@
+{
+  "name": "@fleetlight/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H ${HOST:-127.0.0.1} -p ${PORT:-3030}",
+    "build": "next build && node scripts/standalone-postbuild.mjs",
+    "start": "node .next/standalone/packages/dashboard/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@number-flow/react": "^0.6.2",
+    "@fleetlight/shared": "workspace:*",
+    "@visx/curve": "4.0.0",
+    "@visx/event": "4.0.0",
+    "@visx/grid": "4.0.0",
+    "@visx/scale": "4.0.0",
+    "@visx/shape": "4.0.0",
+    "better-sqlite3": "^13.0.0",
+    "clsx": "^2.1.0",
+    "cmdk": "^1.1.1",
+    "d3-array": "^3.2.4",
+    "d3-shape": "^3.2.0",
+    "motion": "^12.43.0",
+    "next": "14.2.35",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "tailwind-merge": "^2.6.1",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-shape": "^3.2.0",
+    "@types/node": "25.6.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.4"
+  }
+}

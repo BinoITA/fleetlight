@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # corepack reads the pnpm version from "packageManager" in package.json.
+      - name: Install pnpm
+        run: corepack enable && pnpm --version
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm --filter agent test
+      - run: pnpm --filter demo test
+      - run: pnpm --filter dashboard test
+      - run: pnpm build
+      - name: Live front-server tests
+        run: REQUIRE_LIVE=1 pnpm --filter dashboard test
+      - run: bash scripts/test-install.sh
+      - run: shellcheck install.sh scripts/test-install.sh

@@ -1,0 +1,212 @@
+[
+ {
+  "name": "llama-3.1-8b",
+  "pid": 61402,
+  "pm_id": 0,
+  "pm2_env": {
+   "status": "online",
+   "restart_time": 412,
+   "unstable_restarts": 0,
+   "pm_uptime": 1769420911020,
+   "created_at": 1768415804110,
+   "pm_out_log_path": "/Users/alice/model-servers/logs/llama-3.1-8b-out.log",
+   "pm_err_log_path": "/Users/alice/model-servers/logs/llama-3.1-8b-err.log",
+   "max_restarts": 10,
+   "min_uptime": 60000,
+   "autorestart": true,
+   "exec_interpreter": "none",
+   "pm_exec_path": "/Users/alice/.venv/bin/python",
+   "args": [
+    "-m",
+    "mlx_lm.server",
+    "--model",
+    "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8090"
+   ],
+   "namespace": "llm",
+   "version": "N/A"
+  }
+ },
+ {
+  "name": "mistral-7b",
+  "pid": 67113,
+  "pm_id": 1,
+  "pm2_env": {
+   "status": "online",
+   "restart_time": 3,
+   "unstable_restarts": 0,
+   "pm_uptime": 1769067718733,
+   "created_at": 1769067718310,
+   "pm_out_log_path": "/Users/alice/model-servers/logs/mistral-7b-out.log",
+   "pm_err_log_path": "/Users/alice/model-servers/logs/mistral-7b-err.log",
+   "max_restarts": 10,
+   "min_uptime": 60000,
+   "autorestart": true,
+   "exec_interpreter": "none",
+   "pm_exec_path": "/Users/alice/.venv/bin/python",
+   "args": [
+    "-m",
+    "mlx_lm.server",
+    "--model",
+    "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8091"
+   ],
+   "namespace": "llm",
+   "version": "N/A"
+  }
+ },
+ {
+  "name": "gemma-2-9b",
+  "pid": 55820,
+  "pm_id": 2,
+  "pm2_env": {
+   "status": "online",
+   "restart_time": 0,
+   "unstable_restarts": 0,
+   "pm_uptime": 1768415804115,
+   "created_at": 1768415804115,
+   "pm_out_log_path": "/Users/alice/model-servers/logs/gemma-2-9b-out.log",
+   "pm_err_log_path": "/Users/alice/model-servers/logs/gemma-2-9b-err.log",
+   "max_restarts": 10,
+   "min_uptime": 60000,
+   "autorestart": true,
+   "exec_interpreter": "none",
+   "pm_exec_path": "/Users/alice/.venv/bin/python",
+   "args": [
+    "-m",
+    "mlx_lm.server",
+    "--model",
+    "mlx-community/gemma-2-9b-it-4bit",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8092"
+   ],
+   "namespace": "llm",
+   "version": "N/A"
+  }
+ },
+ {
+  "name": "phi-3.5-mini",
+  "pid": 55821,
+  "pm_id": 3,
+  "pm2_env": {
+   "status": "online",
+   "restart_time": 0,
+   "unstable_restarts": 0,
+   "pm_uptime": 1768415804117,
+   "created_at": 1768415804117,
+   "pm_out_log_path": "/Users/alice/model-servers/logs/phi-3.5-mini-out.log",
+   "pm_err_log_path": "/Users/alice/model-servers/logs/phi-3.5-mini-err.log",
+   "max_restarts": 10,
+   "min_uptime": 60000,
+   "autorestart": true,
+   "exec_interpreter": "none",
+   "pm_exec_path": "/Users/alice/llama.cpp/build/bin/llama-server",
+   "args": [
+    "-m",
+    "./models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
+    "-np",
+    "8",
+    "-c",
+    "131072",
+    "--metrics",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8081"
+   ],
+   "namespace": "llm",
+   "version": "N/A"
+  }
+ },
+ {
+  "name": "nomic-embed",
+  "pid": 55822,
+  "pm_id": 4,
+  "pm2_env": {
+   "status": "online",
+   "restart_time": 0,
+   "unstable_restarts": 0,
+   "pm_uptime": 1768415804121,
+   "created_at": 1768415804121,
+   "pm_out_log_path": "/Users/alice/model-servers/logs/nomic-embed-out.log",
+   "pm_err_log_path": "/Users/alice/model-servers/logs/nomic-embed-err.log",
+   "max_restarts": 10,
+   "min_uptime": 60000,
+   "autorestart": true,
+   "exec_interpreter": "none",
+   "pm_exec_path": "/Users/alice/llama.cpp/build/bin/llama-server",
+   "args": [
+    "-m",
+    "./models/nomic-embed-text-v1.5.Q8_0.gguf",
+    "--embedding",
+    "-np",
+    "4",
+    "-c",
+    "65536",
+    "--metrics",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8082"
+   ],
+   "namespace": "llm",
+   "version": "N/A"
+  }
+ },
+ {
+  "name": "invoice-extractor",
+  "pid": 55823,
+  "pm_id": 5,
+  "pm2_env": {
+   "status": "online",
+   "restart_time": 0,
+   "unstable_restarts": 0,
+   "pm_uptime": 1768415804121,
+   "created_at": 1768415804121,
+   "pm_out_log_path": "/Users/alice/model-servers/logs/invoice-extractor-out.log",
+   "pm_err_log_path": "/Users/alice/model-servers/logs/invoice-extractor-err.log",
+   "max_restarts": 10,
+   "min_uptime": 60000,
+   "autorestart": true,
+   "exec_interpreter": "none",
+   "pm_exec_path": "/Users/alice/.venv/bin/python",
+   "args": [
+    "/Users/alice/model-servers/model_server.py"
+   ],
+   "namespace": "llm",
+   "version": "N/A"
+  }
+ },
+ {
+  "name": "support-bot",
+  "pid": 55824,
+  "pm_id": 6,
+  "pm2_env": {
+   "status": "online",
+   "restart_time": 0,
+   "unstable_restarts": 0,
+   "pm_uptime": 1768415804124,
+   "created_at": 1768415804124,
+   "pm_out_log_path": "/Users/alice/model-servers/logs/support-bot-out.log",
+   "pm_err_log_path": "/Users/alice/model-servers/logs/support-bot-err.log",
+   "max_restarts": 10,
+   "min_uptime": 60000,
+   "autorestart": true,
+   "exec_interpreter": "none",
+   "pm_exec_path": "/Users/alice/.venv/bin/python",
+   "args": [
+    "/Users/alice/model-servers/model_server.py"
+   ],
+   "namespace": "llm",
+   "version": "N/A"
+  }
+ }
+]

@@ -1,0 +1,26 @@
+#!/bin/sh
+# Fleetlight {{ROLE}} launcher, written by install.sh ({{VERSION}}).
+#
+# launchd or systemd runs this file. It loads the settings and secrets from
+# the env file, then starts the {{ROLE}} with the Node binary the code was
+# built with, by absolute path (no PATH or version-manager drift). The plist
+# or unit names only this file, so it never holds a secret.
+ENV_FILE='{{ENV_FILE}}'
+NODE='{{NODE}}'
+ENTRY='{{ENTRY}}'
+
+if [ ! -x "$NODE" ]; then
+  echo "fleetlight-{{ROLE}}: $NODE ({{NODE_VERSION}}) is gone. Re-run ./install.sh {{ROLE}} with the Node you use now." >&2
+  exit 1
+fi
+if [ ! -r "$ENV_FILE" ]; then
+  echo "fleetlight-{{ROLE}}: cannot read $ENV_FILE." >&2
+  exit 1
+fi
+
+set -a
+# shellcheck source=/dev/null  # written by install.sh at install time
+. "$ENV_FILE"
+set +a
+cd '{{WORKDIR}}' || exit 1
+exec "$NODE" "$ENTRY"

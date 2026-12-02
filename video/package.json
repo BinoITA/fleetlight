@@ -1,0 +1,32 @@
+{
+  "name": "fleetlight-video",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The Fleetlight presentation video, rendered from code with Remotion.",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs",
+    "snapshot": "node scripts/snapshot-source.mjs",
+    "assets": "npm run sync && npm run snapshot",
+    "prestart": "npm run assets",
+    "start": "remotion studio",
+    "prestill": "npm run assets",
+    "still": "remotion still Fleetlight",
+    "prerender": "npm run assets",
+    "render": "remotion render Fleetlight out/fleetlight.mp4 --codec=h264 --muted",
+    "pretypecheck": "npm run snapshot",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.544",
+    "@remotion/google-fonts": "4.0.544",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.28",
+    "typescript": "5.9.3"
+  }
+}

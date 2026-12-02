@@ -1,0 +1,46 @@
+gui/502/com.ollama.server = {
+	active count = 0
+	path = /Users/bob/Library/LaunchAgents/com.ollama.server.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /usr/local/bin/ollama
+	arguments = {
+		/usr/local/bin/ollama
+		serve
+	}
+
+	inherited environment = {
+		SSH_AUTH_SOCK => /private/tmp/com.apple.launchd.Q7tLm2Rx9c/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OLLAMA_HOST => http://0.0.0.0:11434
+		XPC_SERVICE_NAME => com.ollama.server
+	}
+
+	domain = gui/502 [100012]
+	asid = 100012
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	last exit reason = OS_REASON_CODESIGNING
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	probabilistic guard malloc policy = {
+		activation rate = 1/1000
+		sample rate = 1/0
+	}
+
+	properties = runatload | inferred program | needs LWCR update | managed LWCR | has LWCR
+}

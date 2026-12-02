@@ -1,0 +1,16 @@
+{
+  "name": "Fleet Console",
+  "shortName": "Fleet",
+  "tagline": "Model servers, at a glance",
+  "description": "Monitoring for the model servers on our machines.",
+  "logo": "./logo.svg",
+  "favicon": "./favicon.svg",
+  "accent": "#0f766e",
+  "accentLight": "#14b8a6",
+  "slack": {
+    "username": "Fleet Console",
+    "prefix": "[fleet]"
+  },
+  "mcpName": "fleet",
+  "copyright": "Example Org"
+}

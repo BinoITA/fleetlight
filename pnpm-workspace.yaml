@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+
+# Packages allowed to run install scripts (better-sqlite3 + esbuild are native
+# builds); pnpm refuses everything else by default. `allowBuilds` (pnpm >= 10.26)
+# is the only form pnpm 11 honours — under pnpm 11 the legacy
+# onlyBuiltDependencies list / package.json "pnpm" field leaves better-sqlite3
+# unbuilt (ERR_PNPM_IGNORED_BUILDS).
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true

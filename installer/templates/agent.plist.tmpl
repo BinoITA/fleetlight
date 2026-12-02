@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Fleetlight agent, written by install.sh. Paths only: the wrapper loads
+     the settings and the agent token from the env file.
+     A per-user LaunchAgent (gui domain), not a LaunchDaemon: the agent sees
+     the user's launchd jobs, pm2 and Docker Desktop's socket from there.
+     ProcessType Interactive keeps macOS from throttling its metric scans. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>{{LABEL}}</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>{{WRAPPER}}</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>{{WORKDIR}}</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>StandardOutPath</key>
+  <string>{{LOG_FILE}}</string>
+  <key>StandardErrorPath</key>
+  <string>{{LOG_FILE}}</string>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+node_modules/
+out/
+# Copied from ../docs/screenshots by `npm run sync`
+public/screens/
+# Written by `npm run snapshot` before every preview and render
+src/generated/

@@ -1,0 +1,22 @@
+# Keep the build context small, and keep secrets and local state out of it.
+.git
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+**/*.db
+**/*.db-*
+**/.env
+**/.env.*
+**/*.env
+**/*.env.example
+# Not needed to build the dashboard image.
+Dockerfile
+docker-compose.yml
+.dockerignore
+install.sh
+installer
+scripts
+packages/agent/src
+packages/agent/scripts
+packages/demo/src

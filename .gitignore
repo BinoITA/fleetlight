@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.next/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.tsbuildinfo
+.env
+.env.*
+!dashboard.env.example
+.superpowers/
+
+# Local settings with secrets (install.sh writes its own outside the repo)
+dashboard.env
+agent.env
+.DS_Store

@@ -1,0 +1,59 @@
+gui/502/com.example.llama-server = {
+	active count = 1
+	path = /Users/bob/Library/LaunchAgents/com.example.llama-server.plist
+	type = LaunchAgent
+	state = running
+
+	program = /Users/bob/llama.cpp/run-server.sh
+	arguments = {
+		/Users/bob/llama.cpp/run-server.sh
+	}
+
+	working directory = /Users/bob/llama.cpp
+
+	stdout path = /Users/bob/llama.cpp/logs/server-out.log
+	stderr path = /Users/bob/llama.cpp/logs/server-err.log
+	inherited environment = {
+		SSH_AUTH_SOCK => /private/tmp/com.apple.launchd.Q7tLm2Rx9c/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		PATH => /opt/homebrew/bin:/usr/bin:/bin
+		HOME => /Users/bob
+		XPC_SERVICE_NAME => com.example.llama-server
+	}
+
+	domain = gui/502 [100012]
+	asid = 100012
+	minimum runtime = 15
+	exit timeout = 5
+	runs = 1
+	pid = 1733
+	immediate reason = speculative
+	forks = 0
+	execs = 3
+	initialized = 1
+	trampolined = 1
+	started suspended = 0
+	proxy started suspended = 0
+	last exit code = (never exited)
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	job state = running
+	probabilistic guard malloc policy = {
+		activation rate = 1/1000
+		sample rate = 1/0
+	}
+
+	properties = keepalive | runatload | inferred program | managed LWCR
+}

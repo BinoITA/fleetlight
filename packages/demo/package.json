@@ -1,0 +1,21 @@
+{
+  "name": "@fleetlight/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Runs the dashboard with simulated machines (four by default, up to 40), for trying Fleetlight without GPUs.",
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fleetlight/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "25.6.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.0",
+    "vitest": "^3.2.4"
+  }
+}

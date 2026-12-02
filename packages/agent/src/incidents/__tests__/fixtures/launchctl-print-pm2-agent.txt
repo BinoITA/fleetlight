@@ -1,0 +1,61 @@
+gui/501/com.example.pm2-servers = {
+	active count = 0
+	path = /Users/alice/Library/LaunchAgents/com.example.pm2-servers.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /bin/bash
+	arguments = {
+		/bin/bash
+		-c
+		export PATH=/Users/alice/node/bin:/opt/homebrew/bin:/usr/bin:/bin; exec pm2 startOrReload /Users/alice/model-servers/ecosystem.config.js
+	}
+
+	stdout path = /Users/alice/Library/Logs/pm2-servers.log
+	stderr path = /Users/alice/Library/Logs/pm2-servers.log
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.Hn4sW8pK1v/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		XPC_SERVICE_NAME => com.example.pm2-servers
+	}
+
+	domain = gui/501 [204117]
+	asid = 204117
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 2
+	last exit code = 0
+
+	resource coalition = {
+		ID = 381206
+		type = resource
+		state = active
+		active count = 1
+		name = com.example.pm2-servers
+	}
+
+	jetsam coalition = {
+		ID = 381207
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.example.pm2-servers
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+
+	properties = partial import | runatload | inferred program | managed LWCR | has LWCR
+}
